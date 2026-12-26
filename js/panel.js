@@ -2,7 +2,7 @@
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var OPEN = '#e5601a', MOVED = '#3e63dd', STAYED = '#12a594';
+  var OPEN = '#f97316', MOVED = '#4f46e5', STAYED = '#14b8a6';
 
   function sum(rows, k, pick) {
     var t = 0;
@@ -43,7 +43,6 @@
         '<p class="stat">' + d.name + ' exceeded the change predicted from firm aging by <b>' +
         Fmt.pp(across.focal_above_prediction, 2) + '</b>, the ' + Math.round(across.focal_percentile) + 'th percentile.</p></section>';
     }
-    html += '<section><p class="foot">Source: US Census Bureau, ' + d.source + '; author’s calculations.</p></section>';
     this.host.innerHTML = html;
     this.ref = {};
     var self = this;

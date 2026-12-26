@@ -3,7 +3,7 @@
 
   var NS = 'http://www.w3.org/2000/svg';
   var SMALL = ['#f6f2ea', '#ece6d9', '#e1d9c8', '#d4cab5', '#c5b9a0'];
-  var LARGE = ['#93a8f2', '#7590ea', '#5676de', '#3a5bc7', '#1f2d5c'];
+  var LARGE = ['#a5b4fc', '#818cf8', '#6366f1', '#4338ca', '#1e1b4b'];
   var BAND = 30;
   var HALVES = ['emp', 'firms'];
 
