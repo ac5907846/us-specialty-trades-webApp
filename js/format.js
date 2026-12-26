@@ -1,19 +1,36 @@
-// Number formatting helpers shared by every view.
+(function (global) {
+  'use strict';
 
-export const fmtInt = (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  function strip(s) {
+    return s.replace(/^(-?)0\./, '$1.');
+  }
 
-export const fmtUsd = (v) =>
-  "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+  var Fmt = {
+    int: function (n) {
+      var s = Math.abs(Math.round(n)).toLocaleString('en-US');
+      return (n < 0 ? '-' : '') + s;
+    },
+    pct: function (v, d) {
+      return strip(v.toFixed(d === undefined ? 1 : d)) + '%';
+    },
+    pctFine: function (v) {
+      return Fmt.pct(v, Math.abs(v) < .95 ? 2 : 1);
+    },
+    pp: function (v, d) {
+      return strip(v.toFixed(d === undefined ? 1 : d)) + ' pp';
+    },
+    compact: function (v) {
+      var a = Math.abs(v);
+      if (a >= 1e6) return strip((v / 1e6).toFixed(a % 1e6 === 0 ? 0 : 1)) + 'M';
+      if (a >= 1e3) return strip((v / 1e3).toFixed(a % 1e3 === 0 ? 0 : 1)) + 'k';
+      return Fmt.int(v);
+    },
+    tick: function (v, step, share) {
+      if (!share) return Fmt.compact(v);
+      var d = step >= 1 ? 0 : step >= .1 ? 1 : 2;
+      return v === 0 ? '0%' : Fmt.pct(v, d);
+    }
+  };
 
-export const fmtUsd2 = (v) =>
-  "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-export const fmtPct = (v, d = 1) => `${Number(v).toFixed(d)}%`;
-
-export const fmtSigned = (v, d = 1) =>
-  `${v >= 0 ? "+" : ""}${Number(v).toFixed(d)}`;
-
-export function ordinal(n) {
-  const s = ["th", "st", "nd", "rd"], r = n % 100;
-  return n + (s[(r - 20) % 10] || s[r] || s[0]);
-}
+  global.Fmt = Fmt;
+})(window);
